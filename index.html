@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TransPhonic AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ══════════════════════════ HERO PAGE ══════════════════════════ -->
+  <section class="hero" id="home">
+    <img src="{{ url_for('static', filename='hero.jpeg') }}" alt="TransPhonic Hero" class="hero-img" />
+    <div class="hero-overlay">
+      <div class="hero-badge">🌐 AI Powered</div>
+      <h1>TransPhonic <span>AI</span></h1>
+      <p class="hero-sub">Translation &nbsp;·&nbsp; Pronunciation &nbsp;·&nbsp; Audio Playback</p>
+      <a href="#translator" class="hero-cta">Start Translating ↓</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ TRANSLATOR PAGE ════════════════════════ -->
+  <section class="translator-section" id="translator"
+    style="background-image: url('{{ url_for('static', filename='translate-banner.jpeg') }}')">
+    <div class="translator-bg-overlay"></div>
+
+    <div class="translator-inner">
+      <div class="translator-heading">
+        <h2>Translate &amp; Listen</h2>
+        <p>Speak or type · Auto-translates as you write</p>
+      </div>
+
+      <div class="card">
+
+        <!-- ── INPUT PANEL ── -->
+        <div class="panel input-panel">
+
+          <div class="voice-bar">
+            <span class="voice-label">Voice Input</span>
+            <div class="voice-controls">
+              <button id="micBtn" class="mic-btn">&#x1F5E3;&#xFE0F; Start Speaking</button>
+              <button id="clearInputBtn" class="clear-btn" title="Clear text">&#x2715;</button>
+            </div>
+          </div>
+          <div id="micStatus" class="mic-status"></div>
+
+          <label for="inputText">Your Text</label>
+          <textarea id="inputText" placeholder="Start typing or speak — translates automatically..."></textarea>
+
+          <label for="targetLang">Translate to</label>
+          <select id="targetLang">
+            {% for lang in languages %}
+            <option value="{{ lang }}" {% if lang == 'Japanese' %}selected{% endif %}>{{ lang }}</option>
+            {% endfor %}
+          </select>
+
+          <p id="errorMsg" class="error"></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ── OUTPUT PANEL ── -->
+        <div class="panel output-panel">
+          <div class="output-header">
+            <label>Translated Text</label>
+            <button id="clearOutputBtn" class="clear-output-btn" style="display:none">&#x2715; Clear</button>
+          </div>
+          <div id="outputText" class="output-box">
+            <span class="placeholder">Translation appears here automatically...</span>
+          </div>
+          <div id="translatingIndicator" class="translating-indicator" style="display:none">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="t-label">Translating</span>
+          </div>
+
+          <div class="audio-row">
+            <button id="playBtn" disabled>&#x25B6; Play Pronunciation</button>
+            <audio id="audioPlayer"></audio>
+          </div>
+        </div>
+
+      </div><!-- /card -->
+    </div><!-- /translator-inner -->
+  </section>
+
+  <!-- ══════════════════════ FEATURES STRIP ════════════════════════ -->
+  <section class="features">
+    <div class="feature-item">
+      <div class="feature-icon">&#x1F30D;</div>
+      <div class="feature-text">7+ Languages</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon voice-feat-icon">MIC</div>
+      <div class="feature-text">Voice Input</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">&#x1F508;</div>
+      <div class="feature-text">Audio Playback</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">&#x26A1;</div>
+      <div class="feature-text">Auto Translate</div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">&#x1F916;</div>
+      <div class="feature-text">AI Powered</div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    TransPhonic AI &nbsp;·&nbsp; Built with Python · Flask · HTML · CSS · JS
+  </footer>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
